@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        emacs_version:
+          - "28.2"
+          - "29.4"
+          - "30.1"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: purcell/setup-emacs@master
+        with:
+          version: ${{ matrix.emacs_version }}
+
+      - name: Install Modus Themes and package-lint
+        run: |
+          emacs -Q --batch --eval '
+            (progn
+              (require '\''package)
+              (setq package-user-dir (expand-file-name ".elpa"))
+              (setq package-archives
+                    '\''(("gnu" . "https://elpa.gnu.org/packages/")
+                      ("melpa" . "https://melpa.org/packages/")))
+              (package-initialize)
+              (package-refresh-contents)
+              ;; Pass the archive descriptor so Emacs 28-30 install Modus 5
+              ;; from GNU ELPA instead of treating built-in Modus 3/4 as satisfied.
+              (let ((modus (cadr (assq '\''modus-themes package-archive-contents))))
+                (unless modus
+                  (error "Could not find modus-themes in GNU ELPA"))
+                (package-install modus))
+              (package-install '\''package-lint))'
+
+      - name: Run byte-compile, tests, and checkdoc
+        run: |
+          make check EMACSFLAGS='-Q --batch --eval "(progn (require '\''package) (setq package-user-dir (expand-file-name \".elpa\")) (package-initialize))"'
+
+      - name: Run package-lint
+        run: |
+          emacs -Q --batch \
+            --eval '(progn (require '\''package) (setq package-user-dir (expand-file-name ".elpa")) (package-initialize) (require '\''package-lint))' \
+            -f package-lint-batch-and-exit \
+            cendre-themes.el cendre-theme.el cendre-medium-theme.el cendre-soft-theme.el
