@@ -5,7 +5,7 @@
 
 ;; Author: Petar Radosevic <petar@petar.dev>
 ;; Maintainer: Petar Radosevic <petar@petar.dev>
-;; URL: https://github.com/wunki/cendre-theme
+;; URL: https://github.com/wunki/cendre-themes
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "29.1") (modus-themes "5.3.0"))
 ;; Keywords: faces, theme
@@ -72,7 +72,7 @@
 (defgroup cendre-themes nil
   "Cendre themes built on Modus."
   :group 'faces
-  :link '(url-link :tag "Homepage" "https://github.com/wunki/cendre-theme")
+  :link '(url-link :tag "Homepage" "https://github.com/wunki/cendre-themes")
   :prefix "cendre-themes-")
 
 (defcustom cendre-themes-palette-overrides nil
