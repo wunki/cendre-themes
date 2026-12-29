@@ -13,7 +13,7 @@ don't look like keywords.
 
 ## Install
 
-Requires Emacs 28.1+ and Modus Themes 5.3+ (available on GNU ELPA).
+Requires Emacs 29.1+ and Modus Themes 5.3+ (available on GNU ELPA).
 
 With `use-package` on Emacs 30+:
 

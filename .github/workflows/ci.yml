@@ -12,12 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         emacs_version:
-          - "28.2"
           - "29.4"
           - "30.1"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: purcell/setup-emacs@master
         with:
@@ -34,11 +33,11 @@ jobs:
                       ("melpa" . "https://melpa.org/packages/")))
               (package-initialize)
               (package-refresh-contents)
-              ;; Pass the archive descriptor so Emacs 28-30 install Modus 5
-              ;; from GNU ELPA instead of treating built-in Modus 3/4 as satisfied.
+              ;; Pass the archive descriptor so Emacs 29-30 install Modus 5
+              ;; from ELPA instead of treating built-in Modus 3/4 as satisfied.
               (let ((modus (cadr (assq '\''modus-themes package-archive-contents))))
                 (unless modus
-                  (error "Could not find modus-themes in GNU ELPA"))
+                  (error "Could not find modus-themes in package archives"))
                 (package-install modus))
               (package-install '\''package-lint))'
 

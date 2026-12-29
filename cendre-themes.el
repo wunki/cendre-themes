@@ -7,7 +7,7 @@
 ;; Maintainer: Petar Radosevic <petar@petar.dev>
 ;; URL: https://github.com/wunki/cendre-theme
 ;; Version: 0.1.0
-;; Package-Requires: ((emacs "28.1") (modus-themes "5.3.0"))
+;; Package-Requires: ((emacs "29.1") (modus-themes "5.3.0"))
 ;; Keywords: faces, theme
 ;; SPDX-License-Identifier: MIT
 
