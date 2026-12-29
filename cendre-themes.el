@@ -4,6 +4,7 @@
 ;; Copyright (c) 2026 aejkatappaja
 
 ;; Author: Petar Radosevic <petar@petar.dev>
+;; Assisted-by: Antigravity:Gemini
 ;; Maintainer: Petar Radosevic <petar@petar.dev>
 ;; URL: https://github.com/wunki/cendre-themes
 ;; Version: 0.1.0
