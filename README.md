@@ -19,7 +19,7 @@ With `use-package` on Emacs 30+:
 
 ```elisp
 (use-package cendre-themes
-  :vc (:url "https://github.com/wunki/cendre-emacs" :rev :newest)
+  :vc (:url "https://github.com/wunki/cendre-theme" :rev :newest)
   :demand t
   :config
   (load-theme 'cendre :no-confirm))
@@ -29,7 +29,7 @@ From a local checkout (Emacs 31's built-in Modus 5 works here too; earlier
 Emacs versions need `modus-themes` from GNU ELPA):
 
 ```elisp
-(add-to-list 'load-path "/path/to/cendre-emacs")
+(add-to-list 'load-path "/path/to/cendre-theme")
 (require 'cendre-themes)
 (load-theme 'cendre :no-confirm)
 ```

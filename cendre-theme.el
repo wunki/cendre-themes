@@ -4,7 +4,7 @@
 
 ;; Author: Petar Radosevic <petar@petar.dev>
 ;; Maintainer: Petar Radosevic <petar@petar.dev>
-;; URL: https://github.com/wunki/cendre-emacs
+;; URL: https://github.com/wunki/cendre-theme
 ;; SPDX-License-Identifier: MIT
 
 ;; This file is not part of GNU Emacs.
