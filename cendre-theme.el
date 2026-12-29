@@ -20,6 +20,7 @@
 (cendre-themes--define-theme 'cendre)
 
 (provide-theme 'cendre)
+(provide 'cendre-theme)
 
 ;; Local Variables:
 ;; package-lint-main-file: "cendre-themes.el"
