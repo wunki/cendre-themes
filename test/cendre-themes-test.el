@@ -231,6 +231,15 @@ SEEN tracks visited symbols to reject cycles."
       (should (equal (plist-get line-cur :foreground) "#ea9875"))
       (should (equal (plist-get line-cur :background) "#171311")))))
 
+(ert-deftest cendre-themes-keep-builtins-regular-with-bold-constructs ()
+  (cendre-themes-test--with-clean-themes
+    (let ((modus-themes-bold-constructs t))
+      (load-theme 'cendre t)
+      (let ((builtin (cendre-themes-test--face-plist
+                      'cendre 'font-lock-builtin-face)))
+        (should (equal (plist-get builtin :foreground) "#fcba81"))
+        (should (eq (plist-get builtin :weight) 'normal))))))
+
 (ert-deftest cendre-themes-maintain-ui-contrast-floors ()
   (dolist (depth cendre-themes-test--depths)
     (let ((palette (cendre-themes--palette depth)))
@@ -242,6 +251,7 @@ SEEN tracks visited symbols to reject cycles."
                        (fg-mode-line-inactive bg-mode-line-inactive 4.5)
                        (fg-line-number-active bg-line-number-active 7.0)
                        (fg-main bg-region 7.0)
+                       (fg-paren-match bg-paren-match 4.5)
                        (fg-main bg-popup 7.0)
                        (fg-dim bg-popup 4.5)
                        (fg-main bg-completion 7.0)

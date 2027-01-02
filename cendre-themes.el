@@ -264,7 +264,8 @@ Each entry has the form (THEME DEPTH DESCRIPTION PALETTE-VAR).")
     (bg-hl-line cendre-bg1)
     (bg-region cendre-vis)
     (fg-region unspecified)
-    (bg-paren-match unspecified)
+    ;; Brackets are dim, so the matching pair needs a background to be found.
+    (bg-paren-match cendre-bg3)
     (fg-paren-match cendre-ember)
     (underline-paren-match unspecified)
     (bg-paren-expression cendre-bg1)
@@ -483,14 +484,17 @@ Each entry has the form (THEME DEPTH DESCRIPTION PALETTE-VAR).")
 ;;;; Face exceptions
 
 (defconst cendre-themes-custom-faces
-  '(`(font-lock-comment-delimiter-face ((,c :foreground ,comment :slant italic)))
+  '(`(font-lock-builtin-face ((,c :foreground ,builtin :weight normal)))
+    `(font-lock-comment-delimiter-face ((,c :foreground ,comment :slant italic)))
     `(font-lock-comment-face ((,c :foreground ,comment :slant italic)))
     `(font-lock-doc-face ((,c :foreground ,docstring :slant normal)))
     `(font-lock-doc-markup-face ((,c :foreground ,docmarkup :slant normal))))
-  "Face definitions that keep Cendre's comment and docstring styling.
-Comments stay italic and docstrings stay upright regardless of
-`modus-themes-italic-constructs'.  Other faces inherit Modus defaults so
-options such as `modus-themes-bold-constructs' and
+  "Face definitions that keep Cendre's builtin, comment, and docstring styling.
+Builtins share their color with functions and stay regular weight regardless of
+`modus-themes-bold-constructs', because bold Lisp `:keywords' outshine the
+function names around them.  Comments stay italic and docstrings stay upright
+regardless of `modus-themes-italic-constructs'.  Other faces inherit Modus
+defaults so options such as `modus-themes-bold-constructs' and
 `modus-themes-mixed-fonts' keep working.")
 
 ;;;; Palette construction

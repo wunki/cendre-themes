@@ -70,9 +70,11 @@ Modus or Cendre role at a `cendre-*` color (`cendre-bg2`, `cendre-ember`,
 ```
 
 Standard Modus options like `modus-themes-bold-constructs` and
-`modus-themes-mixed-fonts` work here too. The one exception is
-`modus-themes-italic-constructs`: comments are always italic and docstrings
-stay upright. For everything else you can override, see
+`modus-themes-mixed-fonts` work here too, with two exceptions. Comments are
+always italic and docstrings stay upright, whatever
+`modus-themes-italic-constructs` says. Builtins, which include Lisp `:keywords`,
+are never bold, so they don't outshine the function names around them. For
+everything else you can override, see
 `C-h i g (modus-themes) Palette overrides`.
 
 ## Development
